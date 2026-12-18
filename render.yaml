@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: phishlens-ai-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_IN_MEMORY_DB
+        value: "false"
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
